@@ -1,41 +1,47 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
+# === Global ===
+.env
+*.env.*
+*.pyc
+__pycache__/
 .DS_Store
+*.log
+*.sqlite3
+*.db
 *.pem
+.vscode/
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# === Node.js / Next.js frontend ===
+# Assuming frontend is in /frontend
+/frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/.vercel/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/package-lock.json
+frontend/yarn.lock
+frontend/pnpm-lock.yaml
 
-# env files (can opt-in for committing if needed)
-.env*
+# Next.js build output
+frontend/out/
 
-# vercel
-.vercel
+# === Python / FastAPI backend ===
+# Assuming backend is in /backend
+/backend/__pycache__/
+/backend/*.py[cod]
+/backend/.mypy_cache/
+/backend/.pytest_cache/
+/backend/.venv/
+/backend/venv/
+/backend/env/
+/backend/.env
+/backend/.env.*
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# FastAPI static or compiled output (optional)
+/backend/staticfiles/
+/backend/media/
+
+# Uvicorn logs (optional)
+/backend/uvicorn.log
